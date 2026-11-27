@@ -14,7 +14,6 @@ class CoinFlipApp:
         self.reshka_count = 0
         self.is_flipping = False
 
-        # Заголовок
         self.title_label = tk.Label(
             root,
             text="ОРЁЛ ИЛИ РЕШКА",
@@ -24,7 +23,6 @@ class CoinFlipApp:
         )
         self.title_label.pack(pady=(20, 10))
 
-        # Холст для отрисовки монеты
         self.canvas = tk.Canvas(
             root,
             width=180,
@@ -34,7 +32,6 @@ class CoinFlipApp:
         )
         self.canvas.pack(pady=10)
 
-        # Рисуем саму монету
         self.coin_outer = self.canvas.create_oval(
             15, 15, 165, 165,
             fill="#f9e2af",
@@ -48,7 +45,6 @@ class CoinFlipApp:
             fill="#1e1e2e"
         )
 
-        # Текст результата
         self.result_label = tk.Label(
             root,
             text="Нажми кнопку, чтобы решить",
@@ -58,7 +54,6 @@ class CoinFlipApp:
         )
         self.result_label.pack(pady=(5, 15))
 
-        # Кнопка броска
         self.flip_button = tk.Button(
             root,
             text="Подбросить монетку",
@@ -75,7 +70,6 @@ class CoinFlipApp:
         )
         self.flip_button.pack(pady=5)
 
-        # Счётчик статистики
         self.stats_label = tk.Label(
             root,
             text="Орёл: 0   |   Решка: 0",
@@ -85,7 +79,6 @@ class CoinFlipApp:
         )
         self.stats_label.pack(pady=(15, 5))
 
-        # Кнопка сброса счёта
         self.reset_button = tk.Button(
             root,
             text="Сбросить счёт",
@@ -112,8 +105,7 @@ class CoinFlipApp:
 
     def animate_flip(self, step, total_steps):
         if step < total_steps:
-            # Имитация вращения через сжатие ширины овала
-            phases = [15, 45, 75, 45]
+            phases = [15, 45, 80, 45]
             offset = phases[step % len(phases)]
             self.canvas.coords(self.coin_outer, offset, 15, 180 - offset, 165)
 

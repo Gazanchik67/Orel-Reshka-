@@ -1,56 +1,32 @@
 import random
 import time
 
-def play_game():
-    balance = 100
-    wins = 0
-    losses = 0
+def flip_coin():
+    orel_count = 0
+    reshka_count = 0
 
-    print("=== ИГРА «ОРЁЛ И РЕШКА» ===")
-    print(f"Твой стартовый баланс: {balance} монет.\n")
+    print("=== МОНЕТКА: ОРЁЛ ИЛИ РЕШКА ===")
+    print("Нажми Enter, чтобы подбросить монету (или введи 'выход' для завершения).\n")
 
-    while balance > 0:
-        print(f"Баланс: {balance} | Побед: {wins} | Поражений: {losses}")
-        bet_input = input("Сделай ставку (или введи 'выход' для завершения): ").strip().lower()
-
-        if bet_input in ("выход", "exit", "q"):
+    while True:
+        cmd = input("Подбросить? [Enter]: ").strip().lower()
+        if cmd in ("выход", "exit", "q"):
             break
 
-        if not bet_input.isdigit():
-            print("Ошибка: введи целое число!\n")
-            continue
+        print("Монетка в воздухе...", end=" ", flush=True)
+        time.sleep(0.8)
 
-        bet = int(bet_input)
-        if bet <= 0 or bet > balance:
-            print(f"Ставка должна быть от 1 до {balance}!\n")
-            continue
-
-        choice = input("Выбери сторону (1 — Орёл, 2 — Решка): ").strip().lower()
-        if choice in ("1", "орел", "орёл"):
-            player_side = "Орёл"
-        elif choice in ("2", "решка"):
-            player_side = "Решка"
+        result = random.choice(["ОРЁЛ", "РЕШКА"])
+        if result == "ОРЁЛ":
+            orel_count += 1
         else:
-            print("Неверный выбор! Введи 1 или 2.\n")
-            continue
+            reshka_count += 1
 
-        print("Подбрасываем монетку...", end=" ", flush=True)
-        time.sleep(1)
-
-        result = random.choice(["Орёл", "Решка"])
         print(f"Выпало: {result}!")
+        print(f"(Всего бросков: {orel_count + reshka_count} | Орёл: {orel_count} | Решка: {reshka_count})\n")
 
-        if player_side == result:
-            balance += bet
-            wins += 1
-            print(f"Красава! Ты выиграл +{bet} монет.\n")
-        else:
-            balance -= bet
-            losses += 1
-            print(f"Не повезло! Ты проиграл -{bet} монет.\n")
-
-    print("=== ИГРА ОКОНЧЕНА ===")
-    print(f"Итоговый баланс: {balance} | Побед: {wins} | Поражений: {losses}")
+    print("=== ГОТОВО ===")
+    print(f"Итог — Орёл: {orel_count}, Решка: {reshka_count}")
 
 if __name__ == "__main__":
-    play_game()
+    flip_coin()
